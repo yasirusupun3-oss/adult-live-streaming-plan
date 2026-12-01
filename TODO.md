@@ -35,7 +35,7 @@
 - [x] Production build completes successfully with `npm run build`.
 - [x] API modules pass Node syntax checks.
 - [x] Managed Preview serves the website on the configured port.
-- [ ] Final desktop and mobile visual review of the MVP console.
+- [x] Final desktop and mobile visual review of the MVP console.
 - [x] Required route manifest is present at `/manus-routes.json`.
 - [x] GitHub repository is public and contains the project source.
 - [ ] Vercel publication is completed after the owner connects the repository and adds environment variables.
