@@ -44,6 +44,7 @@ Use a dedicated Firebase service-account identity with the minimum project permi
 
 - `OXAPAY_MERCHANT_API_KEY`
 - `OXAPAY_PAYOUT_API_KEY`
+- `OXAPAY_CALLBACK_URL` (optional; defaults to `https://<your-domain>/api/payments/webhook`)
 
 `OXAPAY_PAYOUT_API_KEY` is reserved for the later payout adapter and is not used by the demo invoice route. Configure the OxaPay merchant callback to `/api/payments/webhook`, keep the business category approved by OxaPay, and treat a verified `Paid` webhook—not the browser return URL—as proof of payment.
 
