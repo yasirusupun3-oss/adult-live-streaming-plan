@@ -29,18 +29,18 @@ export function renderMvp() {
   return `
   <section id="mvp" class="mvp-section">
     <div class="container">
-      <div class="section-kicker">10 / Working MVP spine</div>
-      <h2 class="section-title">A real product surface, ready for your Vercel environment.</h2>
-      <p class="section-intro">This console is intentionally compliance-gated. It demonstrates the authenticated product spine without pretending that payment, age assurance, or performer onboarding is live until the required provider settings and approvals exist.</p>
+      <div class="section-kicker">10 / Working social-live MVP</div>
+      <h2 class="section-title">A real social-live product surface, ready for your environment.</h2>
+      <p class="section-intro">This console demonstrates the authenticated social-live product spine. Coins, gifts, payouts, and creator onboarding stay gated until provider settings and approvals are ready.</p>
       <div class="mvp-console" id="mvp-console">
         <div class="mvp-panel identity-panel">
-          <div class="panel-heading"><div><span class="panel-kicker">Identity</span><h3>Sign in and choose a role</h3></div><span class="status-chip" id="mvp-config-status">Checking config…</span></div>
+          <div class="panel-heading"><div><span class="panel-kicker">Identity</span><h3>Sign in and choose your space</h3></div><span class="status-chip" id="mvp-config-status">Checking config…</span></div>
           <div class="age-gate" id="age-gate">
-            <label class="check-row"><input type="checkbox" id="age-confirm"> <span>I confirm I am 18 or older and will follow the platform rules.</span></label>
-            <small>Production launch still requires jurisdiction-aware age assurance; this is only a development gate.</small>
+            <label class="check-row"><input type="checkbox" id="age-confirm"> <span>I confirm I meet the age requirement and will follow the community rules.</span></label>
+            <small>Production launch still requires the configured age and safety checks; this is only a development gate.</small>
           </div>
           <div id="auth-view">
-            <div class="role-switch" aria-label="Choose account role"><button type="button" class="role-button active" data-role="viewer">Viewer</button><button type="button" class="role-button" data-role="performer">Performer</button></div>
+            <div class="role-switch" aria-label="Choose account role"><button type="button" class="role-button active" data-role="viewer">Viewer</button><button type="button" class="role-button" data-role="performer">Creator</button></div>
             <form id="auth-form" class="stack-form">
               <label>Display name <input id="auth-name" autocomplete="nickname" placeholder="A discreet public name"></label>
               <label>Email <input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
@@ -52,8 +52,8 @@ export function renderMvp() {
             <div class="signed-in-card"><span class="avatar-dot" id="profile-avatar-dot">A</span><div><strong id="session-name">Signed in</strong><span id="session-email"></span></div><button class="button quiet" id="sign-out" type="button">Sign out</button></div>
             <form id="profile-form" class="stack-form">
               <label>Public name <input id="profile-name" required maxlength="60"></label>
-              <label>Role <select id="profile-role"><option value="viewer">Viewer</option><option value="performer">Performer</option></select></label>
-              <label>Short bio <textarea id="profile-bio" maxlength="240" rows="3" placeholder="Boundaries, interests, or what viewers should know"></textarea></label>
+              <label>Role <select id="profile-role"><option value="viewer">Viewer</option><option value="performer">Creator</option></select></label>
+              <label>Short bio <textarea id="profile-bio" maxlength="240" rows="3" placeholder="Interests, community vibe, or what viewers should know"></textarea></label>
               <label>Avatar <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
               <div class="button-row"><button class="button primary" type="submit">Save profile</button><span class="form-note" id="profile-note">Profile data is stored in Firestore.</span></div>
             </form>
@@ -62,30 +62,30 @@ export function renderMvp() {
         </div>
 
         <div class="mvp-panel rooms-panel">
-          <div class="panel-heading"><div><span class="panel-kicker">Discovery</span><h3>Live rooms</h3></div><span class="live-indicator" id="room-status">Sign in to browse</span></div>
-          <div class="room-list" id="room-list"><div class="empty-state">Verified live rooms will appear here after Firestore is configured.</div></div>
+          <div class="panel-heading"><div><span class="panel-kicker">Discovery</span><h3>Live rooms</h3></div><span class="live-indicator" id="room-status">Sign in to discover</span></div>
+          <div class="room-list" id="room-list"><div class="empty-state">Live rooms will appear here after Firestore is configured.</div></div>
           <div class="create-room-box" id="create-room-box" hidden>
-            <div class="subheading">Performer controls</div>
+            <div class="subheading">Creator controls</div>
             <form id="room-form" class="stack-form compact-form">
-              <label>Room title <input id="room-title" required maxlength="100" placeholder="Tonight's room"></label>
+              <label>Room title <input id="room-title" required maxlength="100" placeholder="Tonight's live room"></label>
               <label>Category <input id="room-category" maxlength="40" placeholder="Conversation · music · games"></label>
-              <button class="button primary" type="submit">Create live room</button>
+              <button class="button primary" type="submit">Go live</button>
             </form>
           </div>
         </div>
 
         <div class="mvp-panel workspace-panel" id="workspace-panel" hidden>
-          <div class="panel-heading"><div><span class="panel-kicker">Room workspace</span><h3 id="workspace-title">Select a room</h3></div><span class="status-chip" id="room-connection">Not connected</span></div>
+          <div class="panel-heading"><div><span class="panel-kicker">Live room</span><h3 id="workspace-title">Select a room</h3></div><span class="status-chip" id="room-connection">Not connected</span></div>
           <div class="workspace-grid">
-            <div class="stage-column"><div class="live-stage" id="live-stage"><div class="stage-empty"><strong>LiveKit stage</strong><span>Join a room to request a signed LiveKit token.</span></div></div><div class="button-row stage-actions"><button class="button primary" id="join-live" type="button">Join live room</button><button class="button secondary" id="leave-live" type="button" disabled>Leave</button><button class="button danger" id="end-room" type="button" hidden>End room</button></div><div class="button-row safety-actions"><button class="button quiet" id="report-room" type="button">Report</button><button class="button quiet" id="block-host" type="button">Block host</button></div></div>
-            <div class="chat-column"><div class="subheading">Realtime chat</div><div class="chat-log" id="chat-log"><div class="empty-state">Messages appear after you join.</div></div><form id="chat-form" class="chat-form"><input id="chat-message" maxlength="1000" placeholder="Write a respectful message…" autocomplete="off"><button class="button primary" type="submit">Send</button></form></div>
+            <div class="stage-column"><div class="live-stage" id="live-stage"><div class="stage-empty"><strong>LiveKit stage</strong><span>Join a room to connect to the signed LiveKit stream.</span></div></div><div class="button-row stage-actions"><button class="button primary" id="join-live" type="button">Join room</button><button class="button secondary" id="leave-live" type="button" disabled>Leave room</button><button class="button danger" id="end-room" type="button" hidden>End live</button></div><div class="button-row safety-actions"><button class="button quiet" id="report-room" type="button">Report</button><button class="button quiet" id="block-host" type="button">Block creator</button></div></div>
+            <div class="chat-column"><div class="subheading">Live chat</div><div class="chat-log" id="chat-log"><div class="empty-state">Messages appear after you join.</div></div><form id="chat-form" class="chat-form"><input id="chat-message" maxlength="1000" placeholder="Say hello to the room…" autocomplete="off"><button class="button primary" type="submit">Send</button></form></div>
           </div>
         </div>
 
         <div class="mvp-panel payment-panel">
-          <div class="panel-heading"><div><span class="panel-kicker">Support</span><h3>OxaPay test handoff</h3></div><span class="status-chip warning">Approval-gated</span></div>
-          <p class="panel-copy">This creates a server-side OxaPay invoice only after Firebase authentication. The webhook verifies HMAC-SHA512 and records provider status in Firestore. Replace the demo amount with a legally approved product flow before accepting money.</p>
-          <form id="payment-form" class="payment-form"><label>Amount <input id="payment-amount" type="number" min="1" max="10000" value="5" step="0.01"></label><label>Currency <select id="payment-currency"><option>USDT</option><option>USD</option><option>BTC</option></select></label><button class="button primary" type="submit">Create OxaPay invoice</button></form>
+          <div class="panel-heading"><div><span class="panel-kicker">Coins & gifts</span><h3>Coin purchase handoff</h3></div><span class="status-chip warning">Approval-gated</span></div>
+          <p class="panel-copy">This creates a server-side OxaPay invoice after Firebase authentication. The webhook verifies HMAC-SHA512 and records provider status in Firestore. Replace the demo amount with an approved coin bundle before accepting money.</p>
+          <form id="payment-form" class="payment-form"><label>Coin bundle amount <input id="payment-amount" type="number" min="1" max="10000" value="5" step="0.01"></label><label>Currency <select id="payment-currency"><option>USDT</option><option>USD</option><option>BTC</option></select></label><button class="button primary" type="submit">Create coin invoice</button></form>
           <div class="payment-result" id="payment-result" hidden></div>
         </div>
       </div>
@@ -137,7 +137,7 @@ export function bindMvp() {
         ? await registerAccount(email, password, displayName)
         : await loginAccount(email, password);
       if (action === 'register') await saveProfile(user.uid, { displayName: displayName || 'New member', role: selectedRole, bio: '' });
-      showNotice('Signed in. Complete your profile to continue.', false);
+      showNotice('Signed in. Complete your creator or viewer profile to continue.', false);
     } catch (error) {
       showNotice(error.message, true);
     } finally {
@@ -191,7 +191,7 @@ export function bindMvp() {
     setBusy(event.currentTarget, true);
     try {
       const slug = `room-${currentUser.uid.slice(0, 8)}-${Date.now().toString(36)}`;
-      await createLiveRoom({ title, category, slug, status: 'live', hostId: currentUser.uid, hostName: currentProfile?.displayName || currentUser.displayName || 'Performer' });
+      await createLiveRoom({ title, category, slug, status: 'live', hostId: currentUser.uid, hostName: currentProfile?.displayName || currentUser.displayName || 'Creator' });
       event.currentTarget.reset();
       showNotice('Live room created. Join it from the room list.', false);
     } catch (error) {
@@ -245,7 +245,7 @@ export function bindMvp() {
     if (!currentUser || !currentRoom || currentRoom.hostId === currentUser.uid) return showNotice('You cannot block your own room.', true);
     try {
       await blockUser(currentUser.uid, currentRoom.hostId);
-      showNotice('Host blocked for your account.', false);
+      showNotice('Creator blocked for your account.', false);
     } catch (error) {
       showNotice(error.message, true);
     }
@@ -258,10 +258,10 @@ export function bindMvp() {
     const currency = root.querySelector('#payment-currency').value;
     setBusy(event.currentTarget, true);
     try {
-      const result = await apiJson('/api/payments/create-invoice', { method: 'POST', body: JSON.stringify({ amount, currency, description: currentRoom ? `Support for ${currentRoom.title}` : 'Live room support', returnUrl: `${window.location.origin}/#mvp` }) });
+      const result = await apiJson('/api/payments/create-invoice', { method: 'POST', body: JSON.stringify({ amount, currency, description: currentRoom ? `Coins & gifts for ${currentRoom.title}` : 'Live room gift support', returnUrl: `${window.location.origin}/#mvp` }) });
       resultBox.hidden = false;
       resultBox.innerHTML = `<strong>Invoice created.</strong><a href="${escapeHtml(result.payLink)}" target="_blank" rel="noreferrer">Open OxaPay checkout</a><small>Order: ${escapeHtml(result.orderId)}</small>`;
-      showNotice('OxaPay invoice created. Payment is not considered complete until the verified webhook arrives.', false);
+      showNotice('Coin invoice created. The balance is not credited until the verified webhook arrives.', false);
     } catch (error) {
       resultBox.hidden = false;
       resultBox.textContent = error.message;
@@ -278,7 +278,7 @@ export function bindMvp() {
       authView.hidden = false;
       sessionView.hidden = true;
       createRoomBox.hidden = true;
-      roomStatus.textContent = 'Sign in to browse';
+      roomStatus.textContent = 'Sign in to discover';
       if (stopRooms) stopRooms();
       stopRooms = null;
       return;
@@ -291,21 +291,21 @@ export function bindMvp() {
     roomStatus.textContent = 'Listening for live rooms';
     stopRooms?.();
     stopRooms = watchLiveRooms((rooms) => renderRooms(roomList, rooms), (error) => showNotice(error.message, true));
-    showNotice('Signed in. Choose a room or create one if you are a performer.', false);
+    showNotice('Signed in. Discover a room or go live if you are a creator.', false);
   });
 
   function selectRoom(room) {
     currentRoom = room;
     workspace.hidden = false;
     workspaceTitle.textContent = room.title || 'Live room';
-    connection.textContent = `${room.category || 'Live'} · ${room.hostName || 'Performer'}`;
+    connection.textContent = `${room.category || 'Live'} · ${room.hostName || 'Creator'}`;
     root.querySelector('#end-room').hidden = room.hostId !== currentUser?.uid;
     stopMessages?.();
     stopMessages = watchMessages(room.id, (messages) => {
       chatLog.innerHTML = messages.length ? messages.map((message) => `<div class="chat-message"><strong>${escapeHtml(message.authorName || 'Member')}</strong><span>${escapeHtml(message.text)}</span></div>`).join('') : '<div class="empty-state">No messages yet. Keep the room respectful.</div>';
       chatLog.scrollTop = chatLog.scrollHeight;
     }, (error) => showNotice(error.message, true));
-    stage.innerHTML = '<div class="stage-empty"><strong>Ready to join</strong><span>LiveKit will request camera or microphone access only for a performer join.</span></div>';
+    stage.innerHTML = '<div class="stage-empty"><strong>Ready to join</strong><span>LiveKit will request camera or microphone access only when a creator joins.</span></div>';
   }
 
   async function joinSelectedRoom() {
@@ -340,7 +340,7 @@ export function bindMvp() {
     connection.textContent = currentRoom ? 'Ready to join' : 'Not connected';
     root.querySelector('#join-live').disabled = false;
     root.querySelector('#leave-live').disabled = true;
-    stage.innerHTML = '<div class="stage-empty"><strong>LiveKit stage</strong><span>Join a room to request a signed LiveKit token.</span></div>';
+    stage.innerHTML = '<div class="stage-empty"><strong>LiveKit stage</strong><span>Join a room to connect to the signed LiveKit stream.</span></div>';
   }
 
   function showNotice(message, isError) {
@@ -359,10 +359,10 @@ export function bindMvp() {
 
   function renderRooms(container, rooms) {
     if (!rooms.length) {
-      container.innerHTML = '<div class="empty-state">No rooms are live yet. A performer can create the first room.</div>';
+      container.innerHTML = '<div class="empty-state">No rooms are live yet. A creator can start the first room.</div>';
       return;
     }
-    container.innerHTML = rooms.map((room) => `<article class="room-card"><div class="room-card-top"><span class="live-pill">LIVE</span><span>${escapeHtml(room.category || 'Open room')}</span></div><h4>${escapeHtml(room.title || 'Live room')}</h4><p>${escapeHtml(room.hostName || 'Verified performer')}</p><button class="button secondary" type="button" data-join-room='${escapeHtml(JSON.stringify(room))}'>Open room</button></article>`).join('');
+    container.innerHTML = rooms.map((room) => `<article class="room-card"><div class="room-card-top"><span class="live-pill">LIVE</span><span>${escapeHtml(room.category || 'Join room')}</span></div><h4>${escapeHtml(room.title || 'Live room')}</h4><p>${escapeHtml(room.hostName || 'Verified creator')}</p><button class="button secondary" type="button" data-join-room='${escapeHtml(JSON.stringify(room))}'>Join room</button></article>`).join('');
   }
 
   function renderSignedIn(container) {
