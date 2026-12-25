@@ -29,9 +29,9 @@ export function renderMvp() {
   return `
   <section id="mvp" class="mvp-section">
     <div class="container">
-      <div class="section-kicker">10 / Working social-live MVP</div>
-      <h2 class="section-title">A real social-live product surface, ready for your environment.</h2>
-      <p class="section-intro">This console demonstrates the authenticated social-live product spine. Coins, gifts, payouts, and creator onboarding stay gated until provider settings and approvals are ready.</p>
+      <div class="section-kicker">Welcome to TangoWave</div>
+      <h2 class="section-title">Join your live community.</h2>
+      <p class="section-intro">Sign in or create your account to discover live rooms, chat with creators, join calls, and manage your profile.</p>
       <div class="mvp-console" id="mvp-console">
         <div class="mvp-panel identity-panel">
           <div class="panel-heading"><div><span class="panel-kicker">Identity</span><h3>Sign in and choose your space</h3></div><span class="status-chip" id="mvp-config-status">Checking config…</span></div>
@@ -114,6 +114,7 @@ export function bindMvp() {
 
   setConfigStatus(root);
   setAuthEnabled(false);
+  setAppMode(false);
 
   root.querySelectorAll('[data-role]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -274,6 +275,7 @@ export function bindMvp() {
 
   watchAuth(async (user) => {
     currentUser = user;
+    setAppMode(Boolean(user));
     if (!user) {
       currentProfile = null;
       authView.hidden = false;
@@ -380,6 +382,12 @@ export function bindMvp() {
     container.querySelector('#profile-bio').value = currentProfile?.bio || '';
     container.querySelector('#profile-avatar-dot').textContent = name.slice(0, 1).toUpperCase();
     createRoomBox.hidden = currentProfile?.role !== 'performer';
+  }
+
+  function setAppMode(authenticated) {
+    const site = root.closest('.site');
+    site?.classList.toggle('app-authenticated', authenticated);
+    site?.classList.toggle('app-locked', !authenticated);
   }
 
   function setConfigStatus(container) {
