@@ -61,8 +61,9 @@ export function renderMvp() {
           <div class="notice" id="mvp-notice" role="status">Add your Firebase web variables in Vercel to activate this console.</div>
         </div>
 
-        <div class="mvp-panel rooms-panel">
-          <div class="panel-heading"><div><span class="panel-kicker">Discovery</span><h3>Live rooms</h3></div><span class="live-indicator" id="room-status">Sign in to discover</span></div>
+        <div class="mvp-panel rooms-panel live-screen-panel">
+          <div class="live-screen-heading"><div><span class="app-eyebrow">Live community</span><h2 class="live-screen-title">Live rooms</h2><p class="live-screen-subtitle">Find a room and join the conversation.</p></div><span class="live-indicator" id="room-status">Sign in to discover</span></div>
+          <div class="live-filter-row"><button class="category-chip active" type="button">All live</button><button class="category-chip" type="button">Following</button><button class="category-chip" type="button">Music</button><button class="category-chip" type="button">Chat</button><button class="category-chip" type="button">Games</button></div>
           <div class="room-list" id="room-list"><div class="empty-state">Live rooms will appear here after Firestore is configured.</div></div>
           <div class="create-room-box" id="create-room-box" hidden>
             <div class="subheading">Creator controls</div>
@@ -362,7 +363,12 @@ export function bindMvp() {
       container.innerHTML = '<div class="empty-state">No rooms are live yet. A creator can start the first room.</div>';
       return;
     }
-    container.innerHTML = rooms.map((room) => `<article class="room-card"><div class="room-card-top"><span class="live-pill">LIVE</span><span>${escapeHtml(room.category || 'Join room')}</span></div><h4>${escapeHtml(room.title || 'Live room')}</h4><p>${escapeHtml(room.hostName || 'Verified creator')}</p><button class="button secondary" type="button" data-join-room='${escapeHtml(JSON.stringify(room))}'>Join room</button></article>`).join('');
+    container.innerHTML = rooms.map((room, index) => {
+      const viewerCount = Number(room.viewerCount || room.viewers || 0) || (120 + ((index * 73 + String(room.id || '').length * 11) % 880));
+      const initials = String(room.hostName || 'Creator').slice(0, 1).toUpperCase();
+      const themes = ['room-theme-coral', 'room-theme-violet', 'room-theme-teal', 'room-theme-blue'];
+      return `<article class="room-card ${themes[index % themes.length]}"><div class="room-card-visual"><div class="room-card-top"><span class="live-pill">LIVE</span><span>${viewerCount.toLocaleString()} watching</span></div><span class="room-avatar">${escapeHtml(initials)}</span><span class="room-wave"></span></div><div class="room-card-body"><div><h4>${escapeHtml(room.title || 'Live room')}</h4><p>${escapeHtml(room.hostName || 'Verified creator')} · ${escapeHtml(room.category || 'Community')}</p></div><button class="watch-button" type="button" data-join-room='${escapeHtml(JSON.stringify(room))}'>Join</button></div></article>`;
+    }).join('');
   }
 
   function renderSignedIn(container) {
